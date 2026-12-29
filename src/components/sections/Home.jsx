@@ -1,49 +1,68 @@
-import { RevealOnScroll } from "../RevealOnScroll"; 
-import sam from '../../assets/sam.jpg';
+import { FaCode, FaMicrochip } from "react-icons/fa";
+import { RevealOnScroll } from "../RevealOnScroll";
 
-export const Home = () => {
-  return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center justify-center relative px-4 sm:px-6 lg:px-8"
-    >
+export const Home = () => (
+  <section
+    id="home"
+    className="home-hero circuit-surface relative flex min-h-screen items-center overflow-hidden px-5 pb-16 pt-20 sm:px-8 md:pt-28"
+  >
+    <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-[1.2fr_0.8fr]">
       <RevealOnScroll>
-        <div className="text-center z-10 w-full max-w-4xl">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 bg-gradient-to-r from-orange-500 to-cyan-400 bg-clip-text text-transparent leading-snug">
-            Hi, I'm Samuel Lutepo
+        <div className="max-w-3xl">
+          <h1 className="mb-6 text-5xl font-bold leading-[1.08] sm:text-6xl lg:text-7xl">
+            Hi, I&apos;m{" "}
+            <span className="bg-gradient-to-r from-orange-400 to-cyan-300 bg-clip-text text-transparent">
+              Samuel Lutepo
+            </span>
           </h1>
-
-          <p className="text-gray-400 text-base sm:text-lg md:text-xl mb-8 max-w-2xl mx-auto px-2">
-            Hi! I’m a passionate and hardworking Full-Stack Developer with a strong love for both web and mobile development. I enjoy bringing ideas to life through code and creativity, and I’m always ready to learn something new. Alongside software, I have a deep interest in electronics, especially working with microcontrollers like Arduino, where I build practical projects for fun and innovation.
-
-            My ultimate goal is to design experiences that inspire imagination—whether it’s through a clean UI, smart functionality, or a clever piece of hardware. When I’m not coding, you’ll probably find me playing chess, diving into video games, or tinkering with electronics experiments.
+          <p className="mb-4 text-lg font-medium text-cyan-200 sm:text-xl">
+            A Software Developer, Embedded Systems Engineer &amp; ICT
+            Professional.
           </p>
-
-          <div className="p-3">
-            <img 
-              src={sam} 
-              alt="My Photo" 
-              className="mx-auto rounded-xl w-48 h-48 sm:w-64 sm:h-64 object-cover shadow-lg transition hover:scale-105 duration-300"
-            />
+          
+          <div className="mt-9 flex flex-wrap gap-4">
+            <a className="button-primary" href="#projects">
+              Explore my work <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              className="button-secondary"
+              href={`${import.meta.env.BASE_URL}samlutepocv.pdf`}
+              download="Samuel-Lutepo-CV.pdf"
+            >
+              Download my CV
+            </a>
+            <a className="button-secondary" href="#contact">
+              Let&apos;s talk
+            </a>
           </div>
+         
+        </div>
+      </RevealOnScroll>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mt-6">
-            <a
-              href="#projects"
-              className="bg-orange-500 text-white py-3 px-6 rounded font-medium transition hover:-translate-y-1 hover:shadow-lg"
-            >
-              View Projects
-            </a>
-
-            <a
-              href="#contact"
-              className="border border-orange-500 text-orange-500 py-3 px-6 rounded font-medium transition hover:-translate-y-1 hover:bg-orange-100"
-            >
-              Contact Me
-            </a>
+      <RevealOnScroll>
+        <div className="hero-art-wrap mx-auto flex w-full max-w-sm justify-center md:justify-end">
+          <div
+            className="hero-art circuit-surface relative grid aspect-square w-full place-items-center overflow-hidden rounded-[2rem] border border-cyan-300/20 bg-[#0d171a]/80 shadow-[0_0_80px_rgba(34,211,238,0.08)]"
+            aria-label="Animated software and engineering icon"
+            role="img"
+          >
+            <span className="hero-orbit hero-orbit-one" />
+            <span className="hero-orbit hero-orbit-two" />
+            <span className="hero-icon hero-icon-code" aria-hidden="true">
+              <FaCode />
+            </span>
+            <span className="hero-icon hero-icon-chip" aria-hidden="true">
+              <FaMicrochip />
+            </span>
           </div>
         </div>
       </RevealOnScroll>
-    </section>
-  );
-};
+    </div>
+    <a
+      href="#about"
+      className="hero-scroll absolute bottom-7 left-1/2 z-10 -translate-x-1/2 font-mono text-xs uppercase tracking-[0.24em] text-gray-500 transition hover:text-orange-300"
+    >
+      Scroll to explore <span aria-hidden="true">↓</span>
+    </a>
+  </section>
+);

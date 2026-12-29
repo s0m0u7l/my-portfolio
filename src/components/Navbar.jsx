@@ -1,57 +1,39 @@
-import { useEffect } from "react";
+const links = [
+  { label: "Home", target: "home" },
+  { label: "About", target: "about-me" },
+  { label: "Real World Projects", target: "real-world-projects" },
+  { label: "Education", target: "education" },
+  { label: "Contact", target: "contact" },
+];
 
-export const Navbar = ({ menuOpen, setMenuOpen }) => {
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-  }, [menuOpen]);
-  return (
-    <nav className="fixed top-0 w-full z-40 bg-[rgba(10, 10, 10, 0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="flex justify-between items-center h-16">
-          <a href="#home" className="font-mono text-xl font-bold text-white">
-            {" "}
-            Tm<span className="text-orange-500">Vne</span>{" "}
-          </a>
-
-          <div
-            className="w-7 h-5 relative cursor-pointer z-40 md:hidden"
-            onClick={() => setMenuOpen((prev) => !prev)}
+export const Navbar = ({ onNavigate }) => (
+  <nav className="desktop-floating-nav fixed left-1/2 top-4 z-40 hidden -translate-x-1/2 md:block">
+    <div className="flex items-center gap-2 px-3 py-2">
+      <a
+        href="#home"
+        className="mr-1 shrink-0 px-3 text-lg font-bold text-white"
+        onClick={(event) => {
+          event.preventDefault();
+          onNavigate("home");
+        }}
+      >
+        SL<span className="text-orange-500">J.</span>
+      </a>
+      <div className="flex items-center gap-1">
+        {links.map(({ label, target }) => (
+          <a
+            className="desktop-nav-link whitespace-nowrap px-3 py-2 text-sm text-gray-300 transition-colors hover:text-cyan-200"
+            href={`#${target}`}
+            key={target}
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate(target);
+            }}
           >
-            &#9776;
-          </div>
-
-          <div className="hidden md:flex items-center space-x-8">
-            <a
-              href="#home"
-              className="text-gray-300 hove:text-white transition-colors"
-            >
-              {" "}
-              Home
-            </a>
-            <a
-              href="#about"
-              className="text-gray-300 hove:text-white transition-colors"
-            >
-              {" "}
-              About{" "}
-            </a>
-            <a
-              href="#projects"
-              className="text-gray-300 hove:text-white transition-colors"
-            >
-              {" "}
-              Projects{" "}
-            </a>
-            <a
-              href="#contact"
-              className="text-gray-300 hove:text-white transition-colors"
-            >
-              {" "}
-              Contact{" "}
-            </a>
-          </div>
-        </div>
+            {label}
+          </a>
+        ))}
       </div>
-    </nav>
-  );
-};
+    </div>
+  </nav>
+);

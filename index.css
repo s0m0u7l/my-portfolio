@@ -1,0 +1,60 @@
+import { useEffect } from "react";
+
+export const Navbar = ({ menuOpen, setMenuOpen }) => {
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+  }, [menuOpen]);
+  return (
+    <nav className="fixed top-0 w-full z-40 bg-[var(--board)] border-b-2 border-[var(--copper)]">
+      <div className="mono max-w-5xl mx-auto px-4">
+        <div className="flex justify-between items-center h-16">
+          <a href="#home" className="font-mono text-xl font-bold text-[var(--silk)]">
+            {" "}
+            Tm<span className="text-[var(--copper)]">Vne</span>{" "}
+          </a>
+
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            className="w-10 h-10 text-2xl cursor-pointer md:hidden"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            &#9776;
+          </button>
+
+          <div className="hidden md:flex items-center space-x-8">
+            <a
+              href="#home"
+              className="text-[var(--dim)] hover:text-[var(--silk)] transition-colors"
+            >
+              {" "}
+              Home
+            </a>
+            <a
+              href="#about"
+              className="text-[var(--dim)] hover:text-[var(--silk)] transition-colors"
+            >
+              {" "}
+              About{" "}
+            </a>
+            <a
+              href="#projects"
+              className="text-[var(--dim)] hover:text-[var(--silk)] transition-colors"
+            >
+              {" "}
+              Projects{" "}
+            </a>
+            <a
+              href="#contact"
+              className="text-[var(--dim)] hover:text-[var(--silk)] transition-colors"
+            >
+              {" "}
+              Contact{" "}
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+};

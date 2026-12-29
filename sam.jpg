@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --board: #0c2a21;
+  --board-2: #12382c;
+  --trace: #2a5c48;
+  --copper: #d08a4e;
+  --brass: #e3bd6a;
+  --silk: #eaf2ea;
+  --dim: #a9c2b4;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body {
+  margin: 0;
+  background: var(--board) radial-gradient(var(--trace) 1px, transparent 1.5px) 0 0 / 28px 28px;
+  color: var(--silk);
+  font: 1rem/1.65 "IBM Plex Sans", system-ui, sans-serif;
+}
+h1, h2, h3, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+.section { max-width: 64rem; margin: 0 auto; padding: 5rem 1.25rem; }
+.title { display: flex; align-items: center; gap: 1rem; font-size: 1.75rem; font-weight: 600; margin-bottom: 2.5rem; }
+.title::after { content: ""; flex: 1; height: 8px; background: linear-gradient(var(--copper), var(--copper)) left center / 100% 2px no-repeat; }
+
+.module { background: var(--board-2); border: 1px solid var(--trace); border-radius: 4px; padding: 1.5rem; }
+.module h3 { font-size: 1.1rem; font-weight: 600; color: var(--brass); margin-bottom: .75rem; }
+.module p, .module li { color: var(--dim); }
+.tag { display: inline-block; border: 1px solid var(--copper); border-radius: 2px; padding: .1rem .6rem; font-size: .85rem; }
+
+.btn { display: inline-block; background: var(--copper); color: #1b1006; font-weight: 600; border: 1px solid var(--copper); border-radius: 2px; padding: .7rem 1.4rem; cursor: pointer; }
+.btn:hover { background: var(--brass); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.btn-line { background: transparent; color: var(--silk); }
+.btn-line:hover { color: #1b1006; }
+
+/* photo mounted like a chip, with pins on both sides */
+.chip { position: relative; width: min(18rem, 75vw); justify-self: center; padding: 10px; background: #081813; border: 1px solid var(--trace); }
+.chip::before, .chip::after { content: ""; position: absolute; top: 18px; bottom: 18px; width: 16px; background: repeating-linear-gradient(var(--brass) 0 6px, transparent 6px 20px); }
+.chip::before { right: 100%; }
+.chip::after { left: 100%; }
+.chip img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+.field { width: 100%; background: #081813; border: 1px solid var(--trace); border-radius: 2px; padding: .75rem 1rem; margin-top: .25rem; }
+.field:focus { outline: none; border-color: var(--brass); }
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes loading { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.animate-blink { animation: blink .8s step-end infinite; }
+.animate-loading-bar { animation: loading .8s ease infinite; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .animate-blink, .animate-loading-bar { animation: none; } }

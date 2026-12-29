@@ -1,72 +1,38 @@
-import { useEffect } from "react";
+import { FiFolder, FiHome, FiMail, FiUser } from "react-icons/fi";
 
-export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
+const tabs = [
+  { label: "Home", href: "#home", icon: FiHome },
+  { label: "About", href: "#about-me", icon: FiUser },
+  { label: "Projects", href: "#real-world-projects", icon: FiFolder },
+  { label: "Contact", href: "#contact", icon: FiMail },
+];
+
+export const MobileMenu = ({ onNavigate }) => {
+  const handleNavigation = (event, sectionId) => {
+    event.preventDefault();
+    onNavigate(sectionId);
+  };
+
   return (
     <div
-      className={`fixed top-0 left-0 w-full bg-[rgba(10,10,10,0.8)] z-40 flex flex-col items-center justify-center
-                     transition-all duration-300 ease-in-out
-
-                     ${
-                       menuOpen
-                         ? "h-screen opacity-100 pointer-events-auto"
-                         : "h-0 opacity-0 pointer-events-none"
-                     }
-                   `}
+      className="mobile-tab-bar fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0c1012]/95 px-2 pt-2 backdrop-blur-xl md:hidden"
     >
-      <button
-        onClick={() => setMenuOpen(false)}
-        className="absolute top-6 right-6 text-white text-3xl focus:outline-none cursor-pointer"
-        aria-label="Close Menu"
+      <nav
+        aria-label="Mobile navigation"
+        className="mx-auto flex max-w-lg items-center justify-around pb-[env(safe-area-inset-bottom)]"
       >
-        &times;
-      </button>
-
-      <a
-        href="#home"
-        onClick={() => setMenuOpen(false)}
-        className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
-                    ${
-                      menuOpen
-                        ? "opacity-100 translate-y-0"
-                        : "opacity-0 translate-y-5"
-                    }        
-            `}
-      >
-        Home
-      </a>
-      <a
-        href="#about"
-        onClick={() => setMenuOpen(false)}
-        className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
-            ${
-              menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-            }        
-    `}
-      >
-        About
-      </a>
-      <a
-        href="#projects"
-        onClick={() => setMenuOpen(false)}
-        className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
-            ${
-              menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-            }        
-    `}
-      >
-        Projects
-      </a>
-      <a
-        href="#contact"
-        onClick={() => setMenuOpen(false)}
-        className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
-            ${
-              menuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
-            }        
-    `}
-      >
-        Contact
-      </a>
+        {tabs.map(({ label, href, icon: Icon }) => (
+          <a
+            key={label}
+            href={href}
+            onClick={(event) => handleNavigation(event, href.slice(1))}
+            className="mobile-tab flex min-w-[4.25rem] flex-col items-center gap-1 rounded-xl px-3 py-2 text-[0.68rem] font-medium text-gray-400 transition hover:bg-white/5 hover:text-cyan-200"
+          >
+            <Icon aria-hidden="true" className="text-lg" />
+            <span>{label}</span>
+          </a>
+        ))}
+      </nav>
     </div>
   );
 };
